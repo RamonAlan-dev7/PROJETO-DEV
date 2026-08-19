@@ -19,6 +19,129 @@ body {
   padding: 1.5rem 1rem;
 }
 
+.autenticacao {
+  width: 100%;
+  max-width: 28rem;
+  margin: auto;
+  padding: 1.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+}
+
+.autenticacao h1 {
+  margin-bottom: 0.35rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.auth-subtitulo {
+  margin-bottom: 1.25rem;
+  color: #6b7280;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.auth-abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+  border-radius: 0.7rem;
+  background: #eef3ff;
+}
+
+.auth-aba {
+  padding: 0.6rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: #64748b;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-aba.ativa {
+  background: #ffffff;
+  color: #0a5bd8;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+}
+
+#form-autenticacao label:not(.lembrar) {
+  display: block;
+  margin: 0.65rem 0 0.25rem;
+  color: #6b7280;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+#form-autenticacao input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid #d8dee9;
+  border-radius: 0.65rem;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.lembrar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.65rem 0;
+  color: #64748b;
+  font-size: 0.65rem;
+}
+
+.lembrar input {
+  width: 0.8rem;
+  height: 0.8rem;
+  accent-color: #1c7dff;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: linear-gradient(135deg, #1c7dff 0%, #0a5bd8 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.mensagem-auth {
+  min-height: 1.1rem;
+  margin-top: 0.7rem;
+  color: #6b7280;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.sair {
+  margin-top: 0.65rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #d8dee9;
+  border-radius: 0.55rem;
+  background: #ffffff;
+  color: #64748b;
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
 .container {
   width: 100%;
   max-width: 28rem;
@@ -39,6 +162,132 @@ body {
 .topo p {
   font-size: 0.8125rem;
   color: #6b7280;
+}
+
+.perfil {
+  margin: 1rem auto 0;
+  max-width: 22rem;
+  text-align: center;
+}
+
+.perfil input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d8dee9;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1c1c1e;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.perfil button {
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: #1c7dff;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nuvem-controle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nuvem-controle button {
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #1c7dff 0%, #0a5bd8 100%);
+  box-shadow: 0 8px 18px rgba(13, 92, 214, 0.2);
+  font-size: 0.78rem;
+}
+
+.nuvem-controle span {
+  color: #6b7280;
+  font-size: 0.65rem;
+}
+
+.acesso {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+}
+
+.acesso h2 {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.acesso label {
+  display: block;
+  margin: 0.55rem 0 0.25rem;
+  color: #6b7280;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.acesso input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d8dee9;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.acesso-acoes {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.acesso-acoes button,
+.btn-fechar {
+  flex: 1;
+  padding: 0.7rem 0.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #1c7dff;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.acesso-acoes button:last-child {
+  background: #1c1c1e;
+}
+
+.btn-fechar {
+  width: 100%;
+  margin-top: 0.5rem;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+#mensagem-acesso {
+  margin-top: 0.6rem;
+  color: #6b7280;
+  font-size: 0.7rem;
+}
+
+.perfil input:focus-visible,
+.perfil button:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.4);
+  outline-offset: 2px;
 }
 
 .botoes {
@@ -282,6 +531,24 @@ body {
   flex-shrink: 0;
 }
 
+.tx-categoria {
+  max-width: 6.5rem;
+  padding: 0.3rem 0.35rem;
+  border: 1px solid #d8dee9;
+  border-radius: 0.45rem;
+  background: #ffffff;
+  color: #4b5563;
+  font: inherit;
+  font-size: 0.65rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tx-categoria:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.4);
+  outline-offset: 2px;
+}
+
 .vazio {
   text-align: center;
   padding: 3rem 1rem;
@@ -299,6 +566,7 @@ body {
 .vazio p {
   font-size: 0.8125rem;
   line-height: 1.6;
+
 }
 
 @media (max-width: 420px) {
