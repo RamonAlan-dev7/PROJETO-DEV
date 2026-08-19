@@ -83,6 +83,29 @@ function atualizarPerfil() {
   if (saudacao) saudacao.textContent = 'Envie comprovantes e a IA classifica automaticamente';
 }
 
+async function excluirTransacao(transacao) {
+  if (!confirm(`Excluir o lançamento "${transacao.nome}"?`)) return;
+
+  try {
+    const usuario = await usuarioAtual();
+    if (usuario && transacao.id) {
+      const { error } = await supabaseClient
+        .from('transacoes')
+        .delete()
+        .eq('id', transacao.id)
+        .eq('user_id', usuario.id);
+      if (error) throw error;
+    }
+
+    transacoes = transacoes.filter(item => item !== transacao);
+    localStorage.setItem(CHAVE_TRANSACOES, JSON.stringify(transacoes));
+    atualizarTela();
+  } catch (error) {
+    console.error('Erro ao excluir lançamento:', error);
+    alert('Não foi possível excluir este lançamento. Tente novamente.');
+  }
+}
+
 function salvarTransacoes() {
   localStorage.setItem(CHAVE_TRANSACOES, JSON.stringify(transacoes));
   sincronizarNuvem();
@@ -399,12 +422,14 @@ function atualizarTela() {
       </div>
       <div class="tx-valor">${formatarMoeda(tx.valor)}</div>
       <select class="tx-categoria" aria-label="Alterar categoria de ${tx.nome}">${opcoesCategoria}</select>
+      <button type="button" class="tx-excluir" aria-label="Excluir ${tx.nome}">Excluir</button>
     `;
     item.querySelector('.tx-categoria').addEventListener('change', event => {
       tx.categoria = event.target.value;
       salvarTransacoes();
       atualizarTela();
     });
+    item.querySelector('.tx-excluir').addEventListener('click', () => excluirTransacao(tx));
     transacoesDiv.appendChild(item);
   });
 }

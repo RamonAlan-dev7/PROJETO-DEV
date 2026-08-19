@@ -549,6 +549,22 @@ body {
   outline-offset: 2px;
 }
 
+.tx-excluir {
+  padding: 0.3rem 0.4rem;
+  border: 1px solid #fecaca;
+  border-radius: 0.45rem;
+  background: #fff7f7;
+  color: #dc2626;
+  font: inherit;
+  font-size: 0.62rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tx-excluir:hover {
+  background: #fee2e2;
+}
+
 .vazio {
   text-align: center;
   padding: 3rem 1rem;
